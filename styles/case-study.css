@@ -1,0 +1,519 @@
+/*
+  STYLES/CASE-STUDY.CSS
+  ---------------------
+  - Specific styles for the case study page layout
+*/
+
+.case-study-hero {
+    background-color: var(--color-bg);
+    padding: 4rem 0;
+    text-align: center;
+}
+.case-study-hero__title {
+    font-size: 3rem;
+}
+.case-study-hero__subtitle {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+    margin: 0.5rem 0 3rem 0;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.case-study-hero__img {
+    max-width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.case-study-overview {
+    background-color: var(--color-bg-alt);
+    padding: 5rem 0;
+}
+.case-study-section__title {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+.case-study-overview__grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+}
+.case-study-info__list {
+    list-style: none;
+    line-height: 1.8;
+}
+.case-study-info__list strong {
+    color: var(--color-text);
+}
+.case-study-overview__challenge p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+.case-study-process {
+    padding: 6rem 0;
+}
+.case-study-process .section-title {
+    text-align: center;
+}
+.case-study-process__item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 6rem;
+}
+.case-study-process__item--reverse {
+    grid-template-areas: "content visual";
+}
+.case-study-process__item--reverse .case-study-process__visual {
+    grid-area: visual;
+    /* Better video positioning */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.case-study-process__item--reverse .case-study-process__content {
+    grid-area: content;
+}
+.case-study-process__content h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+}
+.case-study-process__content p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+.case-study-process__img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* Video Container Styles */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    background-color: var(--color-border);
+    background-image: url('../images/Visual identity/circllogo- color.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Better video container */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Enhanced styling */
+    border: 1px solid var(--color-border);
+    transition: all var(--transition);
+    /* Improve video quality rendering */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+    /* Better quality rendering */
+    -webkit-transform: translateZ(0);
+    -moz-transform: translateZ(0);
+    -ms-transform: translateZ(0);
+    -o-transform: translateZ(0);
+}
+
+.video-container:hover {
+    box-shadow: 0 8px 25px var(--color-shadow-light), 0 4px 12px var(--color-shadow-dark);
+    transform: translateY(-2px) translateZ(0);
+}
+
+/* Ensure video quality during interactions */
+.video-container:hover .case-study-video,
+.video-container:focus-within .case-study-video {
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+    -moz-transform: translateZ(0);
+    -ms-transform: translateZ(0);
+    -o-transform: translateZ(0);
+}
+
+.case-study-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: transform var(--transition);
+    will-change: transform;
+    /* Better video fitting */
+    background-color: transparent;
+    /* Improve video quality */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    -webkit-font-smoothing: antialiased;
+    /* Better video scaling */
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    /* Force hardware acceleration */
+    -webkit-transform: translateZ(0);
+    -moz-transform: translateZ(0);
+    -ms-transform: translateZ(0);
+    -o-transform: translateZ(0);
+    /* High DPI support */
+    -webkit-image-rendering: -webkit-optimize-contrast;
+    -moz-image-rendering: crisp-edges;
+}
+
+.case-study-video:hover {
+    transform: scale(1.02);
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.2);
+    opacity: 1;
+    transition: opacity var(--transition);
+    pointer-events: none;
+    backdrop-filter: blur(2px);
+    /* Better overlay visibility */
+    border-radius: var(--radius);
+}
+
+.video-container:hover .video-overlay {
+    opacity: 1;
+}
+
+.video-play-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: all var(--transition);
+    border-radius: 50%;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    /* Better play button */
+    transform: scale(1);
+}
+
+.video-play-btn svg {
+    transition: all var(--transition);
+}
+
+.video-container.loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 48px;
+    height: 48px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-top: 3px solid var(--color-accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    z-index: 2;
+}
+
+/* Video loading state */
+.video-container.loading .video-overlay {
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Better video quality when loaded */
+.video-container.loaded .case-study-video {
+    filter: none;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Ensure video maintains quality during playback */
+.case-study-video:not([paused]) {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+/* Video quality improvements for different states */
+.video-container.playing .case-study-video {
+    filter: none;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    -webkit-image-rendering: -webkit-optimize-contrast;
+    -moz-image-rendering: crisp-edges;
+}
+
+/* Ensure video quality on high DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .case-study-video {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+        -webkit-image-rendering: -webkit-optimize-contrast;
+        -moz-image-rendering: crisp-edges;
+    }
+}
+
+/* Better video focus states */
+.video-container:focus-within {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.video-play-btn:hover {
+    transform: scale(1.15);
+}
+
+.video-play-btn:hover svg {
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6));
+}
+
+.video-container:hover .video-overlay {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.video-play-btn:focus {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.video-caption {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+    text-align: center;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+/* Logo Variations Grid */
+.logo-variations-grid {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.logo-variations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.logo-variation {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: all var(--transition);
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+}
+
+.logo-variation:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px var(--color-shadow-light), 0 4px 12px var(--color-shadow-dark);
+}
+
+.logo-variation__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 1rem;
+    background: var(--color-bg-alt);
+    transition: transform var(--transition);
+}
+
+.logo-variation:hover .logo-variation__img {
+    transform: scale(1.05);
+}
+.case-study-gallery {
+    padding: 6rem 0;
+    background-color: var(--color-bg-alt);
+}
+.case-study-gallery .section-title {
+    text-align: center;
+}
+.case-study-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+.case-study-gallery__img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+.case-study-nav {
+    padding: 4rem 0;
+    text-align: center;
+}
+@media (max-width: 900px) {
+    .case-study-overview__grid,
+    .case-study-process__item {
+        grid-template-columns: 1fr;
+    }
+    .case-study-process__item--reverse .case-study-process__visual {
+        order: -1;
+    }
+    
+    /* Video responsive adjustments for tablet */
+    .video-container {
+        aspect-ratio: 4 / 3;
+        max-width: 500px;
+    }
+    
+    .video-play-btn svg {
+        width: 44px;
+        height: 44px;
+    }
+    
+    /* Logo variations responsive adjustments for tablet */
+    .logo-variations-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 1.2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Video responsive adjustments for mobile */
+    .video-container {
+        aspect-ratio: 1 / 1;
+        max-width: 400px;
+    }
+    
+    .video-play-btn svg {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .video-caption {
+        font-size: 0.85rem;
+    }
+    
+    .case-study-video {
+        border-radius: calc(var(--radius) - 2px);
+    }
+    
+    /* Logo variations responsive adjustments for mobile */
+    .logo-variations-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        max-width: 400px;
+    }
+    
+    .logo-variation__img {
+        padding: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Video responsive adjustments for small mobile */
+    .video-container {
+        max-width: 350px;
+    }
+    
+    .video-play-btn svg {
+        width: 36px;
+        height: 36px;
+    }
+    
+    .video-caption {
+        font-size: 0.8rem;
+    }
+    
+    /* Logo variations responsive adjustments for small mobile */
+    .logo-variations-grid {
+        max-width: 350px;
+        gap: 0.8rem;
+    }
+    
+    .logo-variation__img {
+        padding: 0.6rem;
+    }
+}
+
+/* --- Interactive Case Study Gallery --- */
+
+.case-study-gallery__item {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+  
+  /* This is the key fix for uniform shapes */
+  aspect-ratio: 1 / 1; 
+  background-color: var(--color-border);
+  z-index: 1; /* Ensure it's clickable */
+  pointer-events: auto; /* Ensure click events work */
+}
+
+.case-study-gallery__item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px var(--color-shadow-light), 0 4px 12px var(--color-shadow-dark);
+}
+
+.case-study-gallery__img {
+  /* This is the key fix for image fitting */
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  transition: transform 0.4s ease;
+}
+
+.case-study-gallery__item:hover .case-study-gallery__img {
+  transform: scale(1.05); /* Zoom effect on the image */
+}
+
+.case-study-gallery__item .card__expand-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 36px;
+  height: 36px;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--color-text);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity var(--transition), transform var(--transition);
+  pointer-events: none; 
+}
+
+.case-study-gallery__item:hover .card__expand-icon {
+  opacity: 1;
+  transform: scale(1);
+}
